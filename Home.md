@@ -1,11 +1,55 @@
-# BB.Vip API
+# BB.Vip API Document
 
 - - - - - -
 
-## API简介
+## API 文档简介
 
 欢迎使用BBVIP API，API分为[公共接口](#公共接口)和[私有接口](#私有接口)，你可以使用公共接口查询行情数据，并使用私有接口进行交易。
 
-对于私有接口，为了防止请求在网络传输过程中被篡改，您需要使用您的API Key做签名认证，以保证我们收到的请求为您本人发出。一个合法的签名是将所有参数名按字母顺序排列，用&连接各参数，再加上您的api_secret，做MD5生成签名。需将签名放入参数sign中。
 
-## 公共接口
+### 公共接口
+
+**接口列表总览：**
+- 1.1 GET 获取交易对
+- 1.2 GET 获取行情
+- 1.3 
+
+### 私有接口
+
+对于私有接口，为了防止请求在网络传输过程中被篡改，您需要使用您的SercretKey做签名认证，以保证我们收到的请求为您本人发出。
+对于SecretKey的获取徐登录网站获得(https://www.bb.vip/account/api)
+
+**签名认证算法**
+
+签名生成规则如下：参与签名的字段包括AccessKey(通过网站获取与SecretKey一样),noncestr（随机字符串）,timestamp（时间戳）, 请求的所有参数。对所有待签名参数按照字段名的ASCII 码从小到大排序（字典序）后，使用键值对的格式（即key1=value1&key2=value2…）拼接成字符串string1。这里需要注意的是所有参数名均为小写字符。对string1作sha1签名，字段名和字段值都采用原始值，不进行URL 转义。并且需要注意的是，把signature放在header进行传输。（参考阿里云的oss签名方式）
+
+即signature=sha1(string1)。 示例：
+
+```
+AccessKey=Wm3WZYTPz0wzccnW
+number=123
+makret=btc_usdt
+nonce=1414587488
+price=4567.89
+type=1
+```
+
+步骤1. 对所有待签名参数按照字段名的ASCII 码从小到大排序（字典序）后，使用URL键值对的格式（即key1=value1&key2=value2…）拼接成字符串string1：
+```
+accesskey=Wm3WZYTPz0wzccnW&market=btc_usdt&nonce=1414587488&number=123&price=4567.89&type=1
+```
+
+步骤2. 对string1进行sha1签名，得到signature：
+
+```
+0f9de62fce790f9a083d5c99e95740ceb90c27ed
+```
+
+**注意事项**
+
+nonce为时间戳,而且不能与服务器时间相差超过1分钟
+
+**接口列表总览：**
+- 2.1 POST 下单
+- 2.2 POST 用户信息
+- 2.3 
