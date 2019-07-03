@@ -17,14 +17,14 @@
 
 ### 私有接口
 
-对于私有接口，为了防止请求在网络传输过程中被篡改，您需要使用您的SercretKey做签名认证，以保证我们收到的请求为您本人发出。
+对于私有接口，为了防止请求在网络传输过程中被篡改，您需要使用您的SecretKey做签名认证，以保证我们收到的请求为您本人发出。
 对于SecretKey的获取徐登录网站获得(https://www.bb.vip/account/api)
 
 **签名认证算法**
 
-签名生成规则如下：参与签名的字段包括AccessKey(通过网站获取与SecretKey一样),noncestr（随机字符串）,timestamp（时间戳）, 请求的所有参数。对所有待签名参数按照字段名的ASCII 码从小到大排序（字典序）后，使用键值对的格式（即key1=value1&key2=value2…）拼接成字符串string1。这里需要注意的是所有参数名均为小写字符。对string1作sha1签名，字段名和字段值都采用原始值，不进行URL 转义。并且需要注意的是，把signature放在header进行传输。（参考阿里云的oss签名方式）
+签名生成规则如下：参与签名的字段包括AccessKey(通过网站获取与SecretKey一样),nonce（随机字符串——这里是时间戳）, 请求的所有参数。对所有待签名参数按照字段名的ASCII 码从小到大排序（字典序）后，使用键值对的格式（即key1=value1&key2=value2…）拼接成字符串newString。这里需要注意的是所有参数名均为小写字符。对newString作HMAC-SHA1签名得到newString2，然后使用base64编码，最后当成Authorization头的值放在header进行传输。（参考阿里云的oss签名方式）.
 
-即signature=sha1(string1)。 示例：
+即Authorization=(string1)。 示例：
 
 ```
 AccessKey=Wm3WZYTPz0wzccnW
@@ -35,16 +35,45 @@ price=4567.89
 type=1
 ```
 
-步骤1. 对所有待签名参数按照字段名的ASCII 码从小到大排序（字典序）后，使用URL键值对的格式（即key1=value1&key2=value2…）拼接成字符串string1：
+步骤1. 对所有待签名参数先转成全部小写再按照字段名的ASCII 码从小到大排序（字典序）后，使用URL键值对的格式（即key1=value1&key2=value2…）拼接成字符串newString：
 ```
 accesskey=Wm3WZYTPz0wzccnW&market=btc_usdt&nonce=1414587488&number=123&price=4567.89&type=1
 ```
 
-步骤2. 对string1进行sha1签名，得到signature：
+步骤2. 对newString用SecretKey进行HMAC-SHA1签名，得到newString2：
 
 ```
-0f9de62fce790f9a083d5c99e95740ceb90c27ed
+0f9de62fce790f9a083d5c****5740ceb90c27ed
 ```
+
+步骤3. 对newString2进行base64编码等到signature：
+```
+HJHSJJK
+```
+
+步骤4. 把Authorization的键值对放在header传输：
+Authorization = signature
+
+最终效果可能是长这样：
+```
+POST /api/open/v1/order HTTP/1.1
+Host: tradeapi.bb.vip
+Authorization: 0f9de62fce790f9a083d5c****5740ceb90c27ed
+cache-control: no-cache
+
+Content-Disposition: form-data; name="market"
+
+btc_usdt
+
+Content-Disposition: form-data; name="nonce"
+
+1414587488
+
+Content-Disposition: form-data; name="AccessKey"
+
+Wm3WZYTPz0wzccnW
+```
+
 
 **注意事项**
 
