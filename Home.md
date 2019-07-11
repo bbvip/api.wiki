@@ -22,62 +22,75 @@
 
 **签名认证算法**
 
-签名生成规则如下：参与签名的字段包括accesskey(通过网站获取与secretkey一样),nonce（随机字符串——这里是时间戳）, 请求的所有参数。对所有待签名参数按照字段名的ASCII 码从小到大排序（字典序）后，使用键值对的格式（即key1=value1&key2=value2…）拼接成字符串newString。这里需要注意的是所有参数名均为小写字符。对newString作HMAC-SHA1签名得到newString2，然后使用base64编码，最后当成Authorization头的值放在header进行传输。（参考阿里云的oss签名方式）.
+签名生成规则如下：参与签名的字段包括accesskey(通过网站获取与secretkey一样),time（毫秒级时间戳）, 请求的所有参数。对所有待签名参数按照字段名的ASCII 码从小到大排序（字典序）后，使用键值对的格式（即key1=value1&key2=value2…）拼接成字符串string。这里需要注意的是所有参数名均为小写字符。对string作HMAC-SHA1签名得到string1，然后使用base64编码，最后把它当成Authorization头的值放在header进行传输。（参考阿里云的oss签名方式）.
 
-即Authorization=(string1)。 示例：
-
+示例：   
+请求` 下单 `接口，自有的API对有：   
+accesskey = "d5546d8c-c3a8-49a4-9130-8531b1049847"   
+secretkey = "28b8e42848cbd317520bb899083c8938f0ee3351"   
+那么：   
+请求的下单参数如下：
 ```
-accesskey=Wm3WZYTPz0wzccnW
-number=123
+accesskey=d5546d8c-c3a8-49a4-9130-8531b1049847
+number=1.2
 makret=btc_usdt
-nonce=1414587488
-price=4567.89
+time=1562600365426
+price=10567.89
 type=1
 ```
 
-步骤1. 对所有待签名参数先转成全部小写再按照字段名的ASCII 码从小到大排序（字典序）后，使用URL键值对的格式（即key1=value1&key2=value2…）拼接成字符串newString：
+步骤1. 对所有待签名参数先转成全部小写再按照字段名的ASCII 码从小到大排序（字典序）后，使用URL键值对的格式（即key1=value1&key2=value2…）拼接成字符串string：
 ```
-accesskey=Wm3WZYTPz0wzccnW&market=btc_usdt&nonce=1414587488&number=123&price=4567.89&type=1
-```
-
-步骤2. 对newString用secretkey进行HMAC-SHA1签名，得到newString2：
-
-```
-0f9de62fce790f9a083d5c****5740ceb90c27ed
+accesskey=d5546d8c-c3a8-49a4-9130-8531b1049847&market=btc_usdt&number=1.2&price=10567.89&time=1562600365426&type=1
 ```
 
-步骤3. 对newString2进行base64编码等到signature：
+步骤2. 对string用secretkey进行HMAC-SHA1签名（使用secretkey做密钥），得到字节数组：
+
 ```
-HJHSJJK
+字节数组无法打印，如果需要打印的话，可以转成16进制的的小写字符串如下：
+e29b71668981574ab8be315b253de5ecb39e0c9a
+```
+
+步骤3. 对字节数组（不是上面的16进制小写字符串，如果传入是16进制的小写字符串，务必先转成字节数组）进行base64编码等到signature：
+```
+4ptxZomBV0q4vjFbJT3l7LOeDJo=
 ```
 
 步骤4. 把Authorization的键值对放在header传输：
 Authorization = signature
 
-最终效果可能是长这样：
+最终效果是长这样：
 ```
 POST /api/open/v1/order HTTP/1.1
 Host: tradeapi.bb.vip
-Authorization: 0f9de62fce790f9a083d5c****5740ceb90c27ed
+Authorization: 4ptxZomBV0q4vjFbJT3l7LOeDJo=
+Content-Type: multipart/form-data;
 cache-control: no-cache
 
-Content-Disposition: form-data; name="market"
+Content-Disposition: form-data; name="accesskey"
+d5546d8c-c3a8-49a4-9130-8531b1049847
 
+Content-Disposition: form-data; name="market"
 btc_usdt
 
-Content-Disposition: form-data; name="nonce"
+Content-Disposition: form-data; name="time"
+1562600365426
 
-1414587488
+Content-Disposition: form-data; name="number"
+1.2
 
-Content-Disposition: form-data; name="AccessKey"
+Content-Disposition: form-data; name="price"
+10567.89
 
-Wm3WZYTPz0wzccnW
+Content-Disposition: form-data; name="type"
+1
 ```
-
 
 **注意事项**
 
-nonce为时间戳,而且不能与服务器时间相差超过1分钟
+- 1.time为毫秒级时间戳,而且不能与服务器时间相差超过1分钟
+- 2.签名的字符串必须为` UTF-8 `编码格式。含有中文字符的签名字符串必须先进行` UTF-8 `编码，再与 accesskey计算最终签名。
+- 3.post提交数据的编码方式方式为：multipart/form-data。
 
 **接口列表总览：**
 - 2.1 下单
