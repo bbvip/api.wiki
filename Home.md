@@ -22,7 +22,7 @@
 
 **签名认证算法**
 
-签名生成规则如下：参与签名的字段包括accesskey(通过网站获取与secretkey一样),time（毫秒级时间戳）, 请求的所有参数。对所有待签名参数按照字段名的ASCII 码从小到大排序（字典序）后，使用键值对的格式（即key1=value1&key2=value2…）拼接成字符串string。这里需要注意的是所有参数名均为小写字符。对string作HMAC-SHA1签名得到string1，然后使用base64编码，最后把它当成Authorization头的值放在header进行传输。（参考阿里云的oss签名方式）.
+签名生成规则如下：参与签名的字段包括accesskey(通过网站获取与secretkey一样),time（毫秒级时间戳）, 请求的所有参数。对所有待签名参数（务必先全部小写）按照字段名的ASCII 码从小到大排序（字典序）后，使用键值对的格式（即key1=value1&key2=value2…）拼接成字符串string。这里需要注意的是所有参数名均为小写字符。对string作HMAC-SHA1签名得到string1，然后使用base64编码，最后把它当成Authorization头的值放在header进行传输。（参考阿里云的oss签名方式）.
 
 示例：   
 请求` 下单 `接口，自有的API对有：   
@@ -88,9 +88,10 @@ Content-Disposition: form-data; name="type"
 
 **注意事项**
 
-- 1.time为毫秒级时间戳,而且不能与服务器时间相差超过1分钟
-- 2.签名的字符串必须为` UTF-8 `编码格式。含有中文字符的签名字符串必须先进行` UTF-8 `编码，再与 accesskey计算最终签名。
-- 3.post提交数据的编码方式方式为：multipart/form-data。
+- 1.time为毫秒级时间戳，而且不能与服务器时间相差超过1分钟。
+- 2.参与签名的字段，务必先转成小写，再进行字典排序。
+- 3.签名的字符串必须为` UTF-8 `编码格式。含有中文字符的签名字符串必须先进行` UTF-8 `编码，再与 accesskey计算最终签名。
+- 4.POST提交数据的编码方式为：multipart/form-data(即是Content—Type: multipart/form-data)。
 
 **接口列表总览：**
 - 2.1 获取资产信息
