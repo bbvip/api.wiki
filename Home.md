@@ -91,7 +91,8 @@ Content-Disposition: form-data; name="type"
 - 1.time为毫秒级时间戳，而且不能与服务器时间相差超过1分钟。
 - 2.参与签名的字段，务必先转成小写，再进行字典排序。
 - 3.签名的字符串必须为` UTF-8 `编码格式。含有中文字符的签名字符串必须先进行` UTF-8 `编码，再与 accesskey计算最终签名。
-- 4.POST提交数据的编码方式为：multipart/form-data(即是Content—Type: multipart/form-data)。
+- 4.POST提交数据的编码方式为：application/json(即是Content—Type: application/json)。
+- 5.客户端可以随机加上一些键值对，有助于防止泄露SecretKey的概率，但是参与的话，都需要验签，同时，不能超过20个键值对。
 
 **接口列表总览：**
 - 2.1 获取资产信息
