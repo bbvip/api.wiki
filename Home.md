@@ -18,7 +18,7 @@
 ### 私有接口
 
 对于私有接口，为了防止请求在网络传输过程中被篡改，您需要使用您的secretkey做签名认证，以保证我们收到的请求为您本人发出。
-对于secretkey的获取需登录网站获得(https://www.bb.vip/account/api)
+对于secretkey的获取需登录[网站](https://www.bb.vip/account/api)获得。
 
 **签名认证算法**
 
