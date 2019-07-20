@@ -68,10 +68,10 @@ Content-Type: application/json
 
 {
  "accesskey": "d5546d8c-c3a8-49a4-9130-8531b1049847",
+ "number": "1.2",
  "market": "btc_usdt",
- "number": "1。2",
- "price": "10567.89",
  "time": "1562600365426",
+ "price": "10567.89",
  "type": "1"
 }
 ```
