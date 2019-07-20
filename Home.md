@@ -61,29 +61,19 @@ Authorization = signature
 
 最终效果是长这样：
 ```
-POST /api/open/v1/order HTTP/1.1
+POST /api/open/v1/orders HTTP/1.1
 Host: tradeapi.bb.vip
 Authorization: 4ptxZomBV0q4vjFbJT3l7LOeDJo=
-Content-Type: multipart/form-data;
-cache-control: no-cache
+Content-Type: application/json
 
-Content-Disposition: form-data; name="accesskey"
-d5546d8c-c3a8-49a4-9130-8531b1049847
-
-Content-Disposition: form-data; name="market"
-btc_usdt
-
-Content-Disposition: form-data; name="time"
-1562600365426
-
-Content-Disposition: form-data; name="number"
-1.2
-
-Content-Disposition: form-data; name="price"
-10567.89
-
-Content-Disposition: form-data; name="type"
-1
+{
+ "accesskey": "d5546d8c-c3a8-49a4-9130-8531b1049847",
+ "market": "btc_usdt",
+ "number": "1。2",
+ "price": "10567.89",
+ "time": "1562600365426",
+ "type": "1"
+}
 ```
 
 **注意事项**
