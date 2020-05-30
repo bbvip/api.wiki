@@ -1,10 +1,10 @@
-# BB.Vip API Document
+# BD.Vip API Document
 
 - - - - - -
 
 ## API 文档简介
 
-欢迎使用BBVIP API，API分为[公共接口](#公共接口)和[私有接口](#私有接口)，你可以使用公共接口查询行情数据，并使用私有接口进行交易。
+欢迎使用BDVIP API，API分为[公共接口](#公共接口)和[私有接口](#私有接口)，你可以使用公共接口查询行情数据，并使用私有接口进行交易。
 
 
 ### 公共接口
@@ -18,7 +18,7 @@
 ### 私有接口
 
 对于私有接口，为了防止请求在网络传输过程中被篡改，您需要使用您的secretkey做签名认证，以保证我们收到的请求为您本人发出。
-对于secretkey的获取需登录[网站](https://www.bb.vip/account/api)获得。
+对于secretkey的获取需登录[网站](https://www.bd.vip/account/api)获得。
 
 **签名认证算法**
 
@@ -62,7 +62,7 @@ Authorization = signature
 最终效果是长这样：
 ```
 POST /api/open/v1/orders HTTP/1.1
-Host: tradeapi.bb.vip
+Host: tradeapi.bd.vip
 Authorization: 4ptxZomBV0q4vjFbJT3l7LOeDJo=
 Content-Type: application/json
 
