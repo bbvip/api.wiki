@@ -1,4 +1,4 @@
-# BD.Vip API Document
+# gaias.io API Document
 
 - - - - - -
 
@@ -18,7 +18,7 @@
 ### 私有接口
 
 对于私有接口，为了防止请求在网络传输过程中被篡改，您需要使用您的secretkey做签名认证，以保证我们收到的请求为您本人发出。
-对于secretkey的获取需登录[网站](https://www.bd.vip/account/api)获得。
+对于secretkey的获取需登录[网站](https://www.gaias.io/account/api)获得。
 
 **签名认证算法**
 
@@ -62,7 +62,7 @@ Authorization = signature
 最终效果是长这样：
 ```
 POST /api/open/v1/orders HTTP/1.1
-Host: tradeapi.bd.vip
+Host: tradeapi.gaias.io
 Authorization: 4ptxZomBV0q4vjFbJT3l7LOeDJo=
 Content-Type: application/json
 
