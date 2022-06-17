@@ -39,6 +39,7 @@ price=10567.89
 type=1
 ```
 
+
 步骤1. 对所有待签名参数先转成全部小写再按照字段名的ASCII 码从小到大排序（字典序）后，使用URL键值对的格式（即key1=value1&key2=value2…）拼接成字符串string：
 ```
 accesskey=d5546d8c-c3a8-49a4-9130-8531b1049847&market=btc_usdt&number=1.2&price=10567.89&time=1562600365426&type=1
